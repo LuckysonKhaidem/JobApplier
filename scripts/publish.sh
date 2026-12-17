@@ -1,10 +1,13 @@
 #!/bin/sh
 set -eu
 
+export GH_PROMPT_DISABLED=1
+export GH_NO_UPDATE_NOTIFIER=1
+
 ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
 cd "$ROOT"
 
-REPO="${JOB_APPLIER_REPO:-LuckysonKhaidem/job-applier}"
+REPO="${JOB_APPLIER_REPO:-LuckysonKhaidem/JobApplier}"
 TAG="${JOB_APPLIER_TAG:-v1.0.0}"
 ZIP="$ROOT/dist/job-applier.zip"
 

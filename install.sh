@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-REPO="${JOB_APPLIER_REPO:-LuckysonKhaidem/job-applier}"
+REPO="${JOB_APPLIER_REPO:-LuckysonKhaidem/JobApplier}"
 REF="${JOB_APPLIER_REF:-main}"
 DEST="${JOB_APPLIER_DEST:-$HOME/.agents/skills/job-applier}"
 SOURCE=""
@@ -17,7 +17,7 @@ Usage:
 Options:
   --local PATH       Install from a local checkout instead of GitHub.
   --dest PATH        Install directory (default: ~/.agents/skills/job-applier).
-  --repo OWNER/REPO  GitHub repository (default: LuckysonKhaidem/job-applier).
+  --repo OWNER/REPO  GitHub repository (default: LuckysonKhaidem/JobApplier).
   --ref REF          Git ref to download (default: main).
   --no-claude        Do not link into ~/.claude/skills.
   -h, --help         Show this help.

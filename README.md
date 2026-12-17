@@ -22,7 +22,7 @@ It works with any Agent Skills harness that can run Playwright MCP: Claude Code,
 ### One line
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/LuckysonKhaidem/job-applier/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/LuckysonKhaidem/JobApplier/main/install.sh | sh
 ```
 
 This installs to `~/.agents/skills/job-applier` and links it into `~/.claude/skills/job-applier`. Re-running it updates the skill files but never overwrites your local `profile.md`, `answers.md`, `preferences.md`, or `applications.csv`.
@@ -55,6 +55,8 @@ cp -R "$HOME/.agents/skills/job-applier" "$HOME/.claude/skills/job-applier"
 | goose / Amp | `~/.agents/skills/` | `.agents/skills/` |
 
 `~/.agents/skills/` is the closest thing to a universal location. Some harnesses ask you to trust or enable a skill the first time it is used.
+
+If your harness already has a native copy, update that copy with `--dest` instead of creating a duplicate, or remove the old copy first.
 
 ## First run
 
