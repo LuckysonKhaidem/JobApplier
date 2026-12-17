@@ -136,6 +136,12 @@ Build the release zip:
 
 The archive is written to `dist/job-applier.zip` and extracts as `job-applier/`.
 
+Publish the repository and release (after `gh auth login`):
+
+```sh
+./scripts/publish.sh
+```
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
