@@ -2,7 +2,8 @@
 
 > Personal data. Created locally on first use. Never share or commit a filled copy.
 > The only source of truth for factual fields. Keep dates exact and current.
-> The agent must not fill gaps with guesses.
+> The agent must not fill gaps with guesses. Auto mode fills only what is here; a
+> missing required field becomes a batch question, not a guess.
 
 ## Identity
 

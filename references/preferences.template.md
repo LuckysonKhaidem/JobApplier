@@ -53,6 +53,12 @@
 - Resume routing: TODO (which resume for which role family)
 - Cover letter: TODO (only if required / never / always)
 
+## Submission
+
+- Auto-submit: TODO (yes / no)
+- Always review before submit: TODO (none / companies / roles / conditions)
+- Stop conditions: TODO (for example: no sponsorship, clearance required, contract role, on-call)
+
 ## Dealbreakers
 
 - TODO

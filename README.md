@@ -1,14 +1,15 @@
 # Job Applier
 
-An Agent Skill for finding, preparing, and tracking job applications with a real browser. It searches postings, reads them, judges fit, fills forms, drafts answers, and keeps a log. **You review and submit.**
+An Agent Skill for finding, preparing, submitting, and tracking job applications with a real browser. It searches postings, reads them, judges fit, fills forms, drafts answers, submits within your rules, and keeps a log. **You set the rules once; it applies for you.**
 
 It works with any Agent Skills harness that can run Playwright MCP: Claude Code, Codex, Cursor, GitHub Copilot / VS Code, Gemini CLI, OpenCode, goose, Amp, and others.
 
 ## What it does
 
+- **Auto** — search, rank, fill, and submit matching roles within your limits. No per-job approval.
 - **Search** — rank roles against your target titles, location, compensation floor, and dealbreakers.
-- **Prepare** — open one posting, fill the form from your saved facts, and stop before submit.
-- **Submit** — click the submit control only after you explicitly approve that specific job.
+- **Prepare** — open one posting, fill the form from your saved facts, and stop before submit when you want a review.
+- **Submit** — submit a prepared role, or let Auto handle it.
 - Tracks every attempt in `references/applications.csv`.
 
 ## Requirements
@@ -16,6 +17,7 @@ It works with any Agent Skills harness that can run Playwright MCP: Claude Code,
 - An agent harness that supports the [Agent Skills](https://agentskills.io/specification) format.
 - A Playwright MCP server with browser tools such as navigate, snapshot, fill, select, upload, and screenshot.
 - A Chrome window for the agent to drive.
+- Node.js 18+ if you use the `npx` Playwright MCP command.
 - PowerShell 5.1+ for the Windows installer (included with Windows 10/11).
 
 ## Install
@@ -98,26 +100,46 @@ On first use it asks for:
 4. Target companies and exclusions
 5. Sponsorship needs
 6. Application volume limits and resume routing
-7. Dealbreakers
-8. Absolute paths to your resume files (on Windows, for example `C:\Users\you\Documents\resume.pdf`)
+7. Submission policy: auto-submit yes/no, review exceptions, and stop conditions
+8. Dealbreakers
+9. Absolute paths to your resume files (on Windows, for example `C:\Users\you\Documents\resume.pdf`)
+10. Any missing profile or screener answers that common forms require
 
-It saves the answers to `references/preferences.md` and the resume paths to `references/profile.md`, then creates a blank `references/answers.md`. Setup is local file work only — it never navigates, uploads, or submits.
+It saves the answers to `references/preferences.md`, the resume paths to `references/profile.md`, and approved screener answers to `references/answers.md`. Setup is local file work only — it never navigates, uploads, or submits.
 
-Profile facts, work history, and screener answers are filled in when a form actually needs them. Nothing is guessed.
+After setup, Auto mode is hands-off. It asks only for facts it does not already have, and it saves the answer so the same question is never asked twice. If a form needs an answer it does not have, that job is marked `needs-input` and the question is batched with the others at the end of the run.
+
+## Autonomy
+
+Auto mode is on when `references/preferences.md` says `Auto-submit: yes`.
+
+It will:
+
+- search and rank roles against your titles, seniority, location, compensation floor,
+  sponsorship rules, and dealbreakers
+- skip duplicate applications, closed postings, and excluded companies
+- fill and submit roles where every required field maps to `profile.md` or `answers.md`
+- stop that job, not the run, when it needs a fact you have not saved
+- batch all missing questions at the end and save your answers for next time
+- log the confirmation and report exactly what it submitted
+
+It will not guess a fact, bypass a CAPTCHA, create an account, or handle MFA. It keeps
+LinkedIn and Indeed search-only.
 
 ## Usage
 
 ```text
+Auto-apply to the top 3 roles that match my preferences today.
+Run hands-off and tell me what you submitted.
 Find senior infrastructure roles in Seattle or US-remote, posted in the last two weeks.
-Prepare my application for this job: https://...
-Fill out this form and stop before submit.
-Submit the Ramp application I reviewed yesterday.
+Prepare this job and stop before submit: https://...
 Show my application log for this month.
 ```
 
 ## Safety
 
-- No submit-class action without explicit approval for that specific job.
+- Submits only within your standing authorization and saved rules.
+- Stops a job when a required field is missing, a gate fails, or the form changes.
 - No invented dates, titles, degrees, work authorization, salary, or demographic facts.
 - No passwords, account creation, MFA, or CAPTCHA bypass. You handle those in the Chrome window.
 - One application at a time; three submissions per session by default.

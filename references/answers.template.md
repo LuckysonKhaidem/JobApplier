@@ -2,6 +2,10 @@
 
 > Personal data. Created locally on first use. Never guess. Anything not here is a
 > question to ask, not a value to invent.
+>
+> Saved answers are reused. In auto mode, a missing required answer marks the job
+> `needs-input`; the question is batched at the end and the approved answer is saved
+> here so it is never asked twice.
 
 ## Compensation
 
