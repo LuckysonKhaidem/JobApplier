@@ -1,0 +1,10 @@
+.DS_Store
+dist/
+*.zip
+
+# Never commit personal application data.
+references/profile.md
+references/answers.md
+references/preferences.md
+references/applications.csv
+references/shortlist-*.md
