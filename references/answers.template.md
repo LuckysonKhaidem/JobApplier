@@ -11,26 +11,28 @@
 
 - Desired base (exact text): TODO — derive from the floors and targets in `preferences.md`
 - Minimum acceptable base (never go below): TODO
-- Currency: TODO
+- Currency: TODO (ISO code; convert offers to one currency for comparison)
 - Bonus / equity expectations: TODO
 - If a range is required and unknown: TODO
 
 ## Common screener questions
 
+Save one row per country when the answer depends on work authorization.
+
 | Question | Approved answer |
 | --- | --- |
-| Are you legally authorized to work in the United States? | TODO |
-| Will you now or in the future require sponsorship? | TODO |
+| Are you legally authorized to work in `<country>`? | TODO |
+| Will you now or in the future require sponsorship in `<country>`? | TODO |
 | Have you previously worked for this company? | TODO |
 | Do you have a bachelor's degree or equivalent? | TODO |
 | Years of experience with `<skill>` | TODO |
 | How did you hear about this role? | TODO |
 | Notice period | TODO |
 | Earliest start date | TODO |
-| Are you willing to relocate? | TODO |
+| Are you willing to relocate? | TODO (countries) |
 | Are you willing to work on-site N days per week? | TODO |
 | Do you have a security clearance? | TODO |
-| Have you ever been convicted of a felony? | TODO — ask, never guess |
+| Have you ever been convicted of a crime? | TODO — ask, never guess |
 | Are you at least 18? | TODO |
 | Can you provide references? | TODO |
 | Expected salary | TODO |
@@ -38,10 +40,12 @@
 
 Never volunteer current base. Leave the field blank if it is optional.
 
-## EEO / demographic
+## EEO / demographic (US) and local equivalents
 
-Optional on most US applications. Use the stored value; otherwise decline.
-Never infer demographic facts.
+Use the stored value; otherwise decline. Never infer demographic facts.
+
+US applications commonly ask voluntary EEO questions; other countries have different
+disclosures. Save country-specific answers if they differ.
 
 | Question | Approved answer |
 | --- | --- |

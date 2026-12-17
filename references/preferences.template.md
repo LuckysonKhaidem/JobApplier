@@ -9,28 +9,31 @@
 - Specialty: TODO
 - Seniority: TODO
 - Level policy:
-  - Senior: base >= USD TODO, total comp >= USD TODO
-  - Mid: base >= USD TODO, total comp >= USD TODO
+  - Senior: base >= TODO, total comp >= TODO
+  - Mid: base >= TODO, total comp >= TODO
 - Exclude titles containing: TODO
 - Exclude levels: TODO
 
 ## Location
 
-- Based in: TODO (city, state, country)
-- Target: TODO (metros or regions)
+- Based in: TODO (city, country)
+- Target countries/regions: TODO (for example: United States, Canada, UK, EU, global remote)
+- Target metros: TODO
 - Remote: TODO (acceptable / not acceptable / conditions)
-- Relocation: TODO (yes / no / cities)
+- Relocation: TODO (yes / no / countries)
 
 ## Compensation
 
+- Currency: TODO (ISO code; convert all offers to this currency for comparison)
 - Current base: TODO — private, never volunteer
-- Senior base floor: USD TODO
-- Senior target base: USD TODO
-- Senior total comp target: USD TODO
-- Mid base floor: USD TODO
-- Mid target base: USD TODO
-- Mid total comp floor: USD TODO
+- Senior base floor: TODO
+- Senior target base: TODO
+- Senior total comp target: TODO
+- Mid base floor: TODO
+- Mid target base: TODO
+- Mid total comp floor: TODO
 - Prefer: TODO (cash-heavy / equity-heavy / no preference)
+- Cross-country comparison: TODO (convert to one currency; note cost of living and tax differences)
 
 ## Companies
 
@@ -43,8 +46,9 @@
 
 - Requires sponsorship now: TODO (yes / no)
 - Requires sponsorship in future: TODO (yes / no)
-- Skip postings that say: TODO (for example "US citizens only", "no sponsorship", clearance required)
-- If a form asks for visa type or expiration date: stop and ask; do not guess.
+- Countries where sponsorship is required: TODO
+- Skip postings that say: TODO (for example citizens-only, no sponsorship, or clearance required in the target country)
+- If a form asks for visa type, work authorization, or expiration date: stop and ask; do not guess.
 
 ## Volume and routing
 
@@ -74,4 +78,5 @@ When producing a shortlist, score each role on:
 5. Skill overlap with `profile.md`
 
 Show the score and one-line reason. Skip anything whose posted base tops out below
-its band floor, unless total comp is clearly exceptional.
+its band floor, unless total comp is clearly exceptional. For roles in different
+countries, compare in the saved currency and note cost-of-living or tax differences.

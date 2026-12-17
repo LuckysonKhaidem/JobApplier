@@ -95,15 +95,16 @@ Open your agent and ask for the skill by name:
 On first use it asks for:
 
 1. Target titles, seniority, and exclusions
-2. Current metro, target locations, remote policy, and relocation
-3. Minimum base and total compensation per level
+2. Current country/metro, target countries/regions, remote policy, and relocation
+3. Minimum base and total compensation per level, in your chosen currency
 4. Target companies and exclusions
-5. Sponsorship needs
+5. Sponsorship needs by country
 6. Application volume limits and resume routing
 7. Submission policy: auto-submit yes/no, review exceptions, and stop conditions
 8. Dealbreakers
 9. Absolute paths to your resume files (on Windows, for example `C:\Users\you\Documents\resume.pdf`)
-10. Any missing profile or screener answers that common forms require
+10. Any missing profile or screener answers that common forms require, including
+    country-specific work authorization
 
 It saves the answers to `references/preferences.md`, the resume paths to `references/profile.md`, and approved screener answers to `references/answers.md`. Setup is local file work only — it never navigates, uploads, or submits.
 
@@ -112,6 +113,10 @@ After setup, Auto mode is hands-off. It asks only for facts it does not already 
 ## Autonomy
 
 Auto mode is on when `references/preferences.md` says `Auto-submit: yes`.
+
+The skill is not US-only. Set target countries or regions, a comparison currency, and
+country-specific work authorization in `preferences.md`, `profile.md`, and `answers.md`.
+It will not reuse a US work-authorization answer for a role in another country.
 
 It will:
 
@@ -131,7 +136,7 @@ LinkedIn and Indeed search-only.
 ```text
 Auto-apply to the top 3 roles that match my preferences today.
 Run hands-off and tell me what you submitted.
-Find senior infrastructure roles in Seattle or US-remote, posted in the last two weeks.
+Find senior infrastructure roles in my target cities or remote, posted in the last two weeks.
 Prepare this job and stop before submit: https://...
 Show my application log for this month.
 ```

@@ -4,7 +4,7 @@ description: Use when the user asks to find, filter, assess, apply to, or auto-s
 license: MIT
 compatibility: Requires an MCP-capable agent with Playwright browser tools (navigate, snapshot, fill, upload, select). Runs on macOS, Linux, or Windows. Some harnesses namespace MCP tool names.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   opencode/autoinvoke: "false"
 ---
 
@@ -26,7 +26,7 @@ Read these before touching a browser:
 | File | Why |
 | --- | --- |
 | `references/profile.md` | The only source of truth for facts about the candidate |
-| `references/answers.md` | Approved screener and EEO answers |
+| `references/answers.md` | Approved screener, work-authorization, and demographic answers |
 | `references/preferences.md` | Targets, comp floor, dealbreakers, submission policy, limits |
 | `references/ats-playbooks.md` | Site-specific flow and pitfalls |
 | `references/applications.csv` | Duplicate check and run log |
@@ -61,7 +61,8 @@ Ask everything in one message, grouped. Do not interrogate one field at a time.
 
 1. **Targets** — primary titles, adjacent titles, specialty, seniority, titles and
    levels to exclude.
-2. **Locations** — current metro, target metros, remote policy, relocation.
+2. **Locations** — current country/metro, target countries/regions and metros, remote
+   policy, relocation.
 3. **Compensation** — minimum base and minimum total comp per level; current base
    only if the user volunteers it. "No floor" is a valid answer.
 4. **Companies** — target companies or tiers, plus any exclusions.
@@ -76,8 +77,9 @@ Ask everything in one message, grouped. Do not interrogate one field at a time.
    cover-letter template.
 10. **Profile and answer gaps** — if `profile.md` or `answers.md` is missing facts that
     common forms ask for (postal code, notice period, earliest start, relocation,
-    felony question, EEO preferences), ask for them once now. Save them and never ask
-    the same question twice.
+    work authorization by country, background-check questions, demographic/EEO
+    preferences), ask for them once now. Save them and never ask the same question
+    twice.
 
 Offer defaults where sensible (3 applications per session, 1 per company per week,
 `Auto-submit: yes` for hands-off). "Don't know" and "no preference" are valid; record
@@ -102,6 +104,8 @@ them as written. Never fill a gap with an invented value.
 - If `answers.md` is missing, create it from `references/answers.template.md`. Save new
   approved answers there immediately so the same question is never asked twice.
 - If `applications.csv` is missing, create it with the header row from **Tracking**.
+- Keep country-specific work authorization, sponsorship, and salary answers separate.
+  Never reuse one country's answer for another.
 - Keep existing values the user did not change. Setup fills gaps and explicit
   updates only.
 - Show a compact summary and the saved file paths. Ask the user to correct anything
@@ -150,6 +154,7 @@ Submit only when all of these are true:
 - The role matches the saved titles, seniority, location, comp floor, and sponsorship
   rules.
 - No dealbreaker, excluded company, or duplicate match.
+- The work authorization and sponsorship answers match the job's country.
 - Every required field is filled from `profile.md` or `answers.md`; no value is guessed.
 - No required question is unanswered, and no CAPTCHA, login, MFA, or account creation
   is present.
@@ -254,8 +259,8 @@ If the click fails, retry at most once. Duplicate submissions are worse than a m
   the user approve or edit it once.
 - After the user answers, write the approved answer to `answers.md` immediately. Check
   that file first so you never ask the same question twice.
-- Optional EEO/demographic questions: use the stored preference; otherwise decline.
-  Never infer demographic facts.
+- Optional demographic/EEO questions (or local equivalents): use the stored preference;
+  otherwise decline. Never infer demographic facts.
 - Free-text "additional information": leave blank unless the user asks for a note.
 - Do not ask the user to review an application before submit when `Auto-submit: yes`
   and every gate passes.

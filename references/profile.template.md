@@ -21,10 +21,10 @@
 
 ## Work authorization
 
-- Country of work authorization: TODO
-- Status: TODO
-- Requires sponsorship now: TODO
-- Requires sponsorship in future: TODO
+- Countries/regions authorized to work: TODO
+- Status by country: TODO
+- Requires sponsorship now: TODO (countries)
+- Requires sponsorship in future: TODO (countries)
 - Security clearance: TODO
 - Note: TODO
 
@@ -32,12 +32,13 @@
 
 - Earliest start date: TODO (YYYY-MM-DD)
 - Notice period: TODO
-- Willing to relocate: TODO (yes / no / cities)
+- Willing to relocate: TODO (yes / no / countries)
 - Willing to travel: TODO (%)
-- Remote preference: TODO
+- Remote preference: TODO (countries and time zones)
 
 ## Current compensation (private)
 
+- Currency: TODO
 - Current company: TODO
 - Current title: TODO
 - Current base: TODO
