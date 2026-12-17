@@ -62,6 +62,12 @@ while [ "$#" -gt 0 ]; do
   esac
 done
 
+case "$DEST" in
+  "~/"*) DEST="$HOME/${DEST#\~/}" ;;
+  /*) ;;
+  *) DEST="$(pwd -P)/$DEST" ;;
+esac
+
 TMP="$(mktemp -d "${TMPDIR:-/tmp}/job-applier.XXXXXX")"
 trap 'rm -rf "$TMP"' EXIT
 
