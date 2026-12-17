@@ -2,9 +2,9 @@
 name: job-applier
 description: Use when the user asks to find, filter, assess, or apply to jobs on their behalf — searching job boards, judging fit, filling application forms in the browser, drafting cover letters or screener answers, or tracking applications. Trigger keywords include "apply to jobs", "apply to this role", "fill out this application", "job search", "submit application", "job application".
 license: MIT
-compatibility: Requires an MCP-capable agent with Playwright browser tools (navigate, snapshot, fill, upload, select). Some harnesses namespace MCP tool names.
+compatibility: Requires an MCP-capable agent with Playwright browser tools (navigate, snapshot, fill, upload, select). Runs on macOS, Linux, or Windows. Some harnesses namespace MCP tool names.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   opencode/autoinvoke: "false"
 ---
 
@@ -64,8 +64,9 @@ Ask everything in one message, grouped. Do not interrogate one field at a time.
 6. **Volume and routing** — applications per session, per company per week, which
    resume goes to which role family, cover-letter policy.
 7. **Dealbreakers** — industries, on-call, on-site days, anything else.
-8. **Resume** — absolute path to the primary resume, optional specialty variants,
-   optional cover-letter template.
+8. **Resume** — absolute path to the primary resume (Windows:
+   `C:\Users\you\Documents\resume.pdf`), optional specialty variants, optional
+   cover-letter template.
 
 Offer defaults where sensible (3 applications per session, 1 per company per week).
 "Don't know" and "no preference" are valid; record them as written. Never fill a gap
@@ -73,8 +74,10 @@ with an invented value.
 
 ### Validate
 
-- Expand `~` and relative paths to absolute paths.
-- Verify each resume path exists and is a readable PDF or DOCX. If not, ask again.
+- Expand `~`, `%USERPROFILE%`, and relative paths to absolute paths. Keep the
+  platform's native separators; never rewrite a Windows path as `/c/...`.
+- Verify each resume path exists and is a readable PDF or DOCX. Use `Test-Path`
+  on Windows and `test -f` on macOS/Linux. If not, ask again.
 - Store paths only. Do not copy resume files into the skill folder.
 - Never ask for passwords, SSNs, government IDs, or demographic data in setup.
 

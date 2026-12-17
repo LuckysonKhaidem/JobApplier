@@ -16,16 +16,34 @@ It works with any Agent Skills harness that can run Playwright MCP: Claude Code,
 - An agent harness that supports the [Agent Skills](https://agentskills.io/specification) format.
 - A Playwright MCP server with browser tools such as navigate, snapshot, fill, select, upload, and screenshot.
 - A Chrome window for the agent to drive.
+- PowerShell 5.1+ for the Windows installer (included with Windows 10/11).
 
 ## Install
 
-### One line
+### macOS / Linux
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/LuckysonKhaidem/JobApplier/main/install.sh | sh
 ```
 
-This installs to `~/.agents/skills/job-applier` and links it into `~/.claude/skills/job-applier`. Re-running it updates the skill files but never overwrites your local `profile.md`, `answers.md`, `preferences.md`, or `applications.csv`.
+Installs to `~/.agents/skills/job-applier` and links it into `~/.claude/skills/job-applier`. Re-running it updates the skill files but never overwrites your local `profile.md`, `answers.md`, `preferences.md`, or `applications.csv`.
+
+### Windows
+
+Open PowerShell 5.1 or later and run:
+
+```powershell
+irm https://raw.githubusercontent.com/LuckysonKhaidem/JobApplier/main/install.ps1 | iex
+```
+
+Installs to `%USERPROFILE%\.agents\skills\job-applier` and copies it to `%USERPROFILE%\.claude\skills\job-applier`. To skip the Claude copy, download the script first:
+
+```powershell
+irm https://raw.githubusercontent.com/LuckysonKhaidem/JobApplier/main/install.ps1 -OutFile install.ps1
+.\install.ps1 -NoClaude
+```
+
+The installer preserves your local `profile.md`, `answers.md`, `preferences.md`, and `applications.csv` when updating.
 
 ### Manual
 
@@ -35,12 +53,16 @@ Download `job-applier.zip` from the Releases page and unzip it into a skills dir
 unzip -o job-applier.zip -d "$HOME/.agents/skills"
 ```
 
+On Windows, right-click the zip, choose **Extract All**, and move the `job-applier` folder into `%USERPROFILE%\.agents\skills\`.
+
 For Claude Code:
 
 ```sh
 mkdir -p "$HOME/.claude/skills"
 cp -R "$HOME/.agents/skills/job-applier" "$HOME/.claude/skills/job-applier"
 ```
+
+On Windows, copy the folder to `%USERPROFILE%\.claude\skills\job-applier`.
 
 ### Skill locations
 
@@ -55,6 +77,8 @@ cp -R "$HOME/.agents/skills/job-applier" "$HOME/.claude/skills/job-applier"
 | goose / Amp | `~/.agents/skills/` | `.agents/skills/` |
 
 `~/.agents/skills/` is the closest thing to a universal location. Some harnesses ask you to trust or enable a skill the first time it is used.
+
+On Windows, `~` means `%USERPROFILE%` and `/` means `\`. For example, `~/.agents/skills/` is `%USERPROFILE%\.agents\skills\`.
 
 If your harness already has a native copy, update that copy with `--dest` instead of creating a duplicate, or remove the old copy first.
 
@@ -75,7 +99,7 @@ On first use it asks for:
 5. Sponsorship needs
 6. Application volume limits and resume routing
 7. Dealbreakers
-8. Absolute paths to your resume files
+8. Absolute paths to your resume files (on Windows, for example `C:\Users\you\Documents\resume.pdf`)
 
 It saves the answers to `references/preferences.md` and the resume paths to `references/profile.md`, then creates a blank `references/answers.md`. Setup is local file work only — it never navigates, uploads, or submits.
 
@@ -128,6 +152,12 @@ Test the installer from a local checkout without touching your real skill direct
 
 ```sh
 ./install.sh --local . --dest /tmp/job-applier-test --no-claude
+```
+
+On Windows:
+
+```powershell
+.\install.ps1 -LocalPath . -Destination "$env:TEMP\job-applier-test" -NoClaude
 ```
 
 Build the release zip:

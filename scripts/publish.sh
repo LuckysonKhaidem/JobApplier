@@ -8,7 +8,8 @@ ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
 cd "$ROOT"
 
 REPO="${JOB_APPLIER_REPO:-LuckysonKhaidem/JobApplier}"
-TAG="${JOB_APPLIER_TAG:-v1.0.0}"
+VERSION="$(sed -n 's/^[[:space:]]*version:[[:space:]]*"\(.*\)"/\1/p' "$ROOT/SKILL.md" | head -n 1)"
+TAG="${JOB_APPLIER_TAG:-v${VERSION:-1.0.1}}"
 ZIP="$ROOT/dist/job-applier.zip"
 
 if ! command -v gh >/dev/null 2>&1; then
@@ -34,6 +35,10 @@ else
   gh repo create "$REPO" --public --source=. --remote=origin --push
 fi
 
+if ! git rev-parse "$TAG" >/dev/null 2>&1; then
+  git tag -a "$TAG" -m "$TAG"
+fi
+
 git push origin "$TAG"
 
 if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
@@ -42,7 +47,7 @@ else
   gh release create "$TAG" "$ZIP" \
     --repo "$REPO" \
     --title "$TAG" \
-    --notes "Initial release of the job-applier Agent Skill."
+    --notes "Release $TAG of the job-applier Agent Skill."
 fi
 
 echo "Published https://github.com/${REPO}"
